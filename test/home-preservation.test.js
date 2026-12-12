@@ -251,3 +251,13 @@ test('search remains safe before catalog loading and correctly filters and resto
   assert.equal(elements.sections.children[0].children[1].children.length, 2);
   assert.equal(elements.empty.style.display, 'none');
 });
+
+test('the homepage keeps the FAQ and help without the removed tutorial or its media', () => {
+  const home = read('index.html');
+  assert.match(home, /id="studyIntro"/);
+  assert.match(home, /class="homeHelp"/);
+  assert.doesNotMatch(home, /homeTutorial|tutorialTitle|como-usar-la-app|<video\b/i);
+  for (const file of ['como-usar-la-app-v4.mp4', 'como-usar-la-app-v4.jpg']) {
+    assert.equal(fs.existsSync(path.join(root, 'assets', 'help', file)), false);
+  }
+});
