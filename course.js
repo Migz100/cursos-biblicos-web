@@ -179,6 +179,15 @@ async function load() {
   const list = document.getElementById('list');
   list.replaceChildren();
   course.lessons.forEach((lesson, index) => list.appendChild(lessonRow(course, lesson, index)));
+  const first = list.querySelector(".rowMain[href]");
+  const start = document.getElementById("startLesson");
+  if (first && start && !sharedView) {
+    start.href = first.href;
+    start.target = first.target;
+    start.rel = "noopener";
+    localize(() => { start.textContent = t("Empezar lección 1", "Start lesson 1"); });
+    start.hidden = false;
+  }
   if (!course.lessons.length) {
     const empty = document.createElement('p');
     empty.className = 'empty';
